@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Durdur Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            background-color: transparent;
+            transition: background-color var(--transition-fast);
+            border: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .faq-question:hover {
+            background-color: var(--bg-color);
+        }
+
+        .faq-question i {
+            transition: transform var(--transition-fast);
+            color: var(--secondary-color);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--card-bg);
+        }
+
+        .faq-answer-inner {
+            padding: 0 20px 20px 20px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-bolt" style="color: var(--accent-color);"></i>
+                    Durdur<span>Media</span>
+                </a>
+            </div>
+            
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html" class="active">FAQ</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span id="wishlist-badge" class="badge" style="display: none;">0</span>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-badge" class="badge" style="display: none;">0</span>
+                </a>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <div class="faq-container">
+            <h1 class="section-title">Frequently Asked Questions</h1>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 40px;">Find answers to the most common questions below.</p>
+            
+            <div class="faq-item">
+                <button class="faq-question">What payment methods do you accept? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        We accept all major credit cards (Visa, MasterCard, American Express, Discover), PayPal, and Apple Pay. All transactions are securely processed.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">How long does shipping take? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Standard shipping typically takes 3-5 business days within the continental US. International shipping may take 7-14 business days. Expedited shipping options are available at checkout.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">What is your return policy? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        We offer a 30-day hassle-free return policy. If you are not completely satisfied with your purchase, you can return it within 30 days of receipt for a full refund or exchange. The item must be in its original packaging and condition.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Do your products come with a warranty? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes, all our electronic products come with a standard 1-year manufacturer's warranty covering any defects in materials and workmanship. Extended warranties can be purchased during checkout.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">How can I track my order? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Once your order has shipped, you will receive an email confirmation with a tracking number and a link to track your package in real-time.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none;">
+                <p>&copy; 2026 Durdur Media. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all
+                    faqItems.forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    
+                    // Toggle current
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
