@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Durdur Media</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .checkout-form-container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .form-group .error-msg {
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .form-group.error input {
+            border-color: var(--danger-color);
+        }
+
+        .form-group.error .error-msg {
+            display: block;
+        }
+
+        .order-summary-container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .order-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .order-item-info img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-totals {
+            margin-top: 20px;
+        }
+
+        .summary-totals .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-totals .total-row {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 992px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-bolt" style="color: var(--accent-color);"></i>
+                    Durdur<span>Media</span>
+                </a>
+            </div>
+            
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQ</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="icon-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-badge" class="badge" style="display: none;">0</span>
+                </a>
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <h1 class="section-title" style="text-align: left;">Checkout</h1>
+        
+        <div class="checkout-layout" id="checkout-content">
+            <div class="checkout-form-container">
+                <form id="checkout-form">
+                    <div class="form-section">
+                        <h2>Contact Information</h2>
+                        <div class="form-group full-width">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                            <span class="error-msg">Please enter a valid email.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Shipping Address</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fname">First Name</label>
+                                <input type="text" id="fname" required>
+                                <span class="error-msg">First name is required.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">Last Name</label>
+                                <input type="text" id="lname" required>
+                                <span class="error-msg">Last name is required.</span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" required>
+                                <span class="error-msg">Address is required.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                                <span class="error-msg">City is required.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">Zip / Postal Code</label>
+                                <input type="text" id="zip" required>
+                                <span class="error-msg">Zip code is required.</span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="AU">Australia</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Payment Details</h2>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="card-name">Name on Card</label>
+                                <input type="text" id="card-name" required>
+                                <span class="error-msg">Name is required.</span>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="card-num">Card Number</label>
+                                <input type="text" id="card-num" placeholder="XXXX XXXX XXXX XXXX" required pattern="\\d{16}" maxlength="16">
+                                <span class="error-msg">Please enter a valid 16-digit card number.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="exp">Expiry Date</label>
+                                <input type="text" id="exp" placeholder="MM/YY" required pattern="(0[1-9]|1[0-2])\\/[0-9]{2}" maxlength="5">
+                                <span class="error-msg">Valid expiry date required (MM/YY).</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="XXX" required pattern="\\d{3,4}" maxlength="4">
+                                <span class="error-msg">Valid CVV required.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Place Order</button>
+                </form>
+            </div>
+
+            <div class="order-summary-container">
+                <h2 style="font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Order Summary</h2>
+                <div id="order-items"></div>
+                <div class="summary-totals" id="summary-totals"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Durdur Media</h3>
+                    <p>Your premium destination for the latest and greatest in consumer electronics.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Durdur Media. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = getCart();
+            const contentContainer = document.getElementById('checkout-content');
+            
+            if (cart.length === 0) {
+                contentContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 50px;">
+                        <h2>Your cart is empty</h2>
+                        <p>You cannot proceed to checkout with an empty cart.</p>
+                        <a href="shop.html" class="btn btn-primary" style="margin-top: 20px;">Return to Shop</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Render Order Items
+            const itemsContainer = document.getElementById('order-items');
+            const totalsContainer = document.getElementById('summary-totals');
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const total = item.price * item.quantity;
+                subtotal += total;
+                itemsContainer.innerHTML += `
+                    <div class="order-item">
+                        <div class="order-item-info">
+                            <img src="${item.image}" alt="${item.title}">
+                            <div>
+                                <div style="font-weight: 500;">${item.title}</div>
+                                <div style="color: var(--text-light); font-size: 0.9rem;">Qty: ${item.quantity}</div>
+                            </div>
+                        </div>
+                        <div style="font-weight: 600;">${formatPrice(total)}</div>
+                    </div>
+                `;
+            });
+
+            const tax = subtotal * 0.08;
+            const finalTotal = subtotal + tax;
+
+            totalsContainer.innerHTML = `
+                <div class="row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+                <div class="row"><span>Tax (8%)</span><span>${formatPrice(tax)}</span></div>
+                <div class="row"><span>Shipping</span><span>Free</span></div>
+                <div class="row total-row"><span>Total</span><span>${formatPrice(finalTotal)}</span></div>
+            `;
+
+            // Form Validation and Submission
+            const form = document.getElementById('checkout-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Reset errors
+                form.querySelectorAll('.form-group').forEach(group => group.classList.remove('error'));
+
+                // Basic manual validation for visual feedback
+                const inputs = form.querySelectorAll('input[required]');
+                inputs.forEach(input => {
+                    if (!input.checkValidity()) {
+                        isValid = false;
+                        input.closest('.form-group').classList.add('error');
+                    }
+                });
+
+                if (isValid) {
+                    // Simulate processing
+                    const btn = form.querySelector('button[type="submit"]');
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        clearCart();
+                        contentContainer.innerHTML = `
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--card-bg); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                                <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success-color); margin-bottom: 20px;"></i>
+                                <h2>Order Placed Successfully!</h2>
+                                <p style="color: var(--text-light); margin: 15px 0 25px;">Thank you for shopping at Durdur Media. Your order number is #${Math.floor(Math.random() * 1000000)}.</p>
+                                <a href="index.html" class="btn btn-primary">Return Home</a>
+                            </div>
+                        `;
+                    }, 2000);
+                }
+            });
+
+            // Restrict input patterns manually (e.g. Card Number)
+            document.getElementById('card-num').addEventListener('input', function(e) {
+                this.value = this.value.replace(/\\D/g, '');
+            });
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                this.value = this.value.replace(/\\D/g, '');
+            });
+            document.getElementById('exp').addEventListener('input', function(e) {
+                let v = this.value.replace(/\\D/g, '');
+                if (v.length >= 2) {
+                    v = v.substring(0,2) + '/' + v.substring(2);
+                }
+                this.value = v.substring(0, 5);
+            });
+        });
+    </script>
+</body>
+</html>
